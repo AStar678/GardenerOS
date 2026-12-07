@@ -12,9 +12,14 @@ mod trap;
 mod loader;
 mod config;
 mod task;
+mod timer;
+
+
 
 global_asm!(include_str!("entry.asm"));
 global_asm!(include_str!("link_app.S"));
+
+
 
 fn clear_bss() {
     unsafe extern "C" {
@@ -30,8 +35,10 @@ fn clear_bss() {
 pub fn rust_main() -> ! {
     clear_bss();
     println!("[kernel] Hello, world!");
-    trap::init();
+    // trap::init();
+    trap::enable_timer_interrupt();
     loader::load_apps();
     task::run_first_task();
+    timer::set_next_trigger();
     panic!("Unreachable in rust_main!");
 }
