@@ -1,6 +1,6 @@
 use core::arch::asm;
 
-use crate::trap::TrapContext;
+use crate::trap::context::TrapContext;
 use crate::task::TaskContext;
 use crate::config::*;
 

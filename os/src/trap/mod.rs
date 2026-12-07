@@ -9,7 +9,7 @@ pub fn init() {
     }
 }
 
-mod context;
+pub(crate) mod context;
 use riscv::register::{
     mtvec::TrapMode,
     stvec,
@@ -23,10 +23,10 @@ use riscv::register::{
     sie,
 };
 
-use crate::task::{
+use crate::{syscall::syscall, task::{
     exit_current_and_run_next,
     suspend_current_and_run_next,
-};
+}, trap::context::TrapContext};
 
 use crate::timer::set_next_trigger;
 
@@ -35,7 +35,7 @@ pub fn enable_timer_interrupt() {
     unsafe { sie::set_stimer(); }
 }
 
-#[no_mangle]
+#[unsafe(no_mangle)]
 pub fn trap_handler(cx: &mut TrapContext) -> &mut TrapContext {
     let scause = scause::read();
     let stval = stval::read();
