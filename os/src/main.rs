@@ -35,10 +35,10 @@ fn clear_bss() {
 pub fn rust_main() -> ! {
     clear_bss();
     println!("[kernel] Hello, world!");
-    // trap::init();
-    trap::enable_timer_interrupt();
+    trap::init();
     loader::load_apps();
-    task::run_first_task();
+    trap::enable_timer_interrupt();
     timer::set_next_trigger();
+    task::run_first_task();
     panic!("Unreachable in rust_main!");
 }
