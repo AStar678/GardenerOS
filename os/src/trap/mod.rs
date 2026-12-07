@@ -1,5 +1,9 @@
 use core::arch::global_asm;
 
+use core::sync::atomic::{AtomicUsize, Ordering};
+
+static TIMER_HITS: AtomicUsize = AtomicUsize::new(0);
+
 global_asm!(include_str!("trap.S"));
 
 pub fn init() {
@@ -54,6 +58,9 @@ pub fn trap_handler(cx: &mut TrapContext) -> &mut TrapContext {
             exit_current_and_run_next();
         }
         Trap::Interrupt(Interrupt::SupervisorTimer) => {
+            if TIMER_HITS.fetch_add(1, Ordering::Relaxed) < 3 {
+            println!("[kernel] timer interrupt");
+    }
             set_next_trigger();
             suspend_current_and_run_next();
         }
