@@ -18,6 +18,7 @@ mod config;
 mod task;
 mod timer;
 mod mm;
+mod sync;
 
 
 extern crate bitflags;
@@ -26,8 +27,6 @@ extern crate alloc;
 global_asm!(include_str!("entry.asm"));
 global_asm!(include_str!("link_app.S"));
 
-
-mm::init();
 
 fn clear_bss() {
     unsafe extern "C" {
@@ -44,10 +43,12 @@ pub fn rust_main() -> ! {
     clear_bss();
     println!("[kernel] Hello, world!");
     trap::init();
+    mm::init();
     loader::load_apps();
     trap::enable_timer_interrupt();
     timer::set_next_trigger();
     task::run_first_task();
+    
     panic!("Unreachable in rust_main!");
 }
 

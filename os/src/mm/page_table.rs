@@ -1,5 +1,6 @@
 use super::{frame_alloc, PhysPageNum, FrameTracker, VirtPageNum, VirtAddr, StepByOne};
 
+use crate::PTEFlags;
 #[derive(Copy, Clone)]
 #[repr(C)]
 pub struct PageTableEntry {
