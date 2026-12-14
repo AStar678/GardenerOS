@@ -1,5 +1,6 @@
 #![no_std]
 #![no_main]
+#![feature(alloc_error_handler)]
 
 use core::arch::global_asm;
 
@@ -13,13 +14,17 @@ mod loader;
 mod config;
 mod task;
 mod timer;
+mod mm;
 
 
+
+extern crate alloc;
 
 global_asm!(include_str!("entry.asm"));
 global_asm!(include_str!("link_app.S"));
 
 
+mm::init();
 
 fn clear_bss() {
     unsafe extern "C" {

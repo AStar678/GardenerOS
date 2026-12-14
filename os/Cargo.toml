@@ -2,6 +2,8 @@
 name = "os"
 version = "0.1.0"
 edition = "2024"
+buddy_system_allocator = "0.6"
+
 
 [dependencies]
 lazy_static = { version = "1.4.0", features = ["spin_no_std"] }
