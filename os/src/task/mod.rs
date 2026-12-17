@@ -33,11 +33,17 @@ lazy_static! {
         let mut tasks: Vec<TaskControlBlock> = Vec::new();
 
         for i in 0..num_app {
-            tasks.push(TaskControlBlock::new(
-                get_app_data(i),
-                i,
-            ));
+            println!("[debug] loading app {}", i);
+
+            let data = get_app_data(i);
+            println!("[debug] ELF size = {}", data.len());
+
+            tasks.push(TaskControlBlock::new(data, i));
+
+            println!("[debug] app {} loaded successfully", i);
         }
+
+        println!("[debug] all apps loaded");
 
         TaskManager {
             num_app,

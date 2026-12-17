@@ -1,42 +1,6 @@
 OUTPUT_ARCH(riscv)
 ENTRY(_start)
 
-BASE_ADDRESS = 0x80400000;
-PAGE_SIZE = 4096;
-
-SECTIONS
-{
-    . = BASE_ADDRESS;
-    .text : {
-        *(.text.entry)
-        *(.text .text.*)
-    }
-    . = ALIGN(PAGE_SIZE);
-    .rodata : {
-        *(.rodata .rodata.*)
-        *(.srodata .srodata.*)
-    }
-    . = ALIGN(PAGE_SIZE);
-    .data : {
-        *(.data .data.*)
-        *(.sdata .sdata.*)
-    }
-    . = ALIGN(PAGE_SIZE);
-    .bss : {
-        start_bss = .;
-        *(.bss .bss.*)
-        *(.sbss .sbss.*)
-        end_bss = .;
-    }
-    /DISCARD/ : {
-        *(.eh_frame)
-        *(.debug*)
-    }
-}
-
-OUTPUT_ARCH(riscv)
-ENTRY(_start)
-
 BASE_ADDRESS = 0x0;
 
 SECTIONS
