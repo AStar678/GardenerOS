@@ -3,7 +3,8 @@
     .section .data
     .global _num_app
 _num_app:
-    .quad 2
+.global _app_names
+_app_names:
     .quad app_0_start
     .quad app_1_start
     .quad app_1_end
