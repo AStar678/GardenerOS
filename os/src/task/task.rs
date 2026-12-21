@@ -23,7 +23,6 @@ pub struct TaskControlBlock {
     // immutable
     pub pid: PidHandle,
     pub kernel_stack: KernelStack,
-
     // mutable
     inner: UPSafeCell<TaskControlBlockInner>,
 }
@@ -189,3 +188,4 @@ impl TaskControlBlock {
         // **** release children PCB automatically
     }
 }
+
