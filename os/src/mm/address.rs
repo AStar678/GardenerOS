@@ -91,9 +91,11 @@ impl Debug for VirtPageNum {
         f.write_fmt(format_args!("VPN:{:#x}", self.0))
     }
 }
-impl Debug for PhysAddr {
-    fn fmt(&self, f: &mut Formatter<'_>) -> fmt::Result {
-        f.write_fmt(format_args!("PA:{:#x}", self.0))
+impl PhysAddr {
+    pub fn get_mut<T>(&self) -> &'static mut T {
+        unsafe {
+            (self.0 as *mut T).as_mut().unwrap()
+        }
     }
 }
 impl Debug for PhysPageNum {
