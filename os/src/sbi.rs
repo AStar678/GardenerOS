@@ -32,8 +32,8 @@ pub fn console_putchar(c: usize) {
     sbi_call(SBI_CONSOLE_PUTCHAR, c, 0, 0);
 }
 
-pub fn console_getchar() -> usize {
-    sbi_call(SBI_CONSOLE_GETCHAR, 0, 0, 0)
+pub fn console_getchar() -> isize {
+    sbi_call(SBI_CONSOLE_GETCHAR, 0, 0, 0) as isize
 }
 
 pub fn shutdown() -> ! {

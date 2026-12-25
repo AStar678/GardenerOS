@@ -50,6 +50,19 @@ bitflags! {
 }
 
 /// 一个连续的虚拟页映射区域。
+pub struct MapArea {
+    vpn_range: VPNRange,
+    data_frames: BTreeMap<VirtPageNum, FrameTracker>,
+    map_type: MapType,
+    map_perm: MapPermission,
+}
+
+/// 完整的地址空间，由页表和映射区域组成。
+pub struct MemorySet {
+    page_table: PageTable,
+    areas: Vec<MapArea>,
+}
+
 impl MapArea {
     pub fn from_another(another: &MapArea) -> Self {
         Self {
@@ -61,7 +74,6 @@ impl MapArea {
     }
 }
 
-/// 完整的地址空间，由页表和映射区域组成。
 impl MemorySet {
     pub fn from_existed_user(user_space: &MemorySet) -> MemorySet {
         let mut memory_set = Self::new_bare();
